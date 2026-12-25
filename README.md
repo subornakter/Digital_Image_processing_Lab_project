@@ -190,6 +190,4 @@ Robustness is tested under JPEG compression, resizing, blur, and noise.
 
 ---
 
-## Acknowledgements
 
-Thanks to the creators of the CIFAKE and GenImage datasets and to the open-source Python community.
