@@ -1,0 +1,38 @@
+{
+  "source": "nebula/GenImage-arrow",
+  "config": "biggan-test",
+  "split": "official GenImage test split",
+  "source_sample_counts": {
+    "real": 6000,
+    "fake": 6000
+  },
+  "usable_sample_counts": {
+    "real": 5958,
+    "fake": 6000
+  },
+  "crop_size": 128,
+  "model": "gradient_boosting",
+  "decision_threshold": 0.28285792077490557,
+  "metrics": {
+    "sample_count": 11958,
+    "accuracy": 0.9434688074928917,
+    "precision": 0.9694885361552028,
+    "recall": 0.9161666666666667,
+    "f1": 0.9420736932305056,
+    "roc_auc": 0.9904437171310283,
+    "confusion_matrix": [
+      [
+        5785,
+        173
+      ],
+      [
+        503,
+        5497
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "real",
+      "fake"
+    ]
+  }
+}

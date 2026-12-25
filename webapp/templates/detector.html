@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}Image Signal Report — SignalSight{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero detector-hero">
+  <div class="container detector-hero-inner">
+    <div>
+      <div class="eyebrow"><span class="status-dot"></span> IMAGE SIGNALS · DIP ANALYSIS</div>
+      <h1>Examine the <span class="gradient-text">image.</span></h1>
+      <p>Review a calibrated statistical estimate alongside visual aids and profile-specific reliability checks.</p>
+    </div>
+    <div class="detector-hero-meta" aria-label="Analysis specifications">
+      <span><strong>06</strong> FEATURE FAMILIES</span>
+      <span><strong>409</strong> MEASUREMENTS</span>
+      <span><strong>NO</strong> UPSCALING</span>
+    </div>
+  </div>
+</section>
+
+<section class="section detector-section">
+  <div class="container detector-layout">
+    <div class="detector-controls glass-card">
+      <div class="card-heading"><div><span class="eyebrow">01 / IMAGE INPUT</span><h2>Choose a source image</h2></div><span class="step-badge">LOCAL</span></div>
+      <p class="control-intro">The selected profile determines the model input region. Uploads are processed temporarily and are not saved.</p>
+      <label class="upload-zone" id="upload-zone" for="image-input" tabindex="0">
+        <input id="image-input" type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <strong>Drop your image to inspect</strong>
+        <span class="upload-copy">or <u>browse your files</u></span>
+        <span class="upload-meta">JPEG · PNG · WEBP · BMP <i></i> UP TO 10 MB</span>
+      </label>
+      <div class="preview-wrap" id="preview-wrap" hidden>
+        <img id="image-preview" alt="Selected image preview">
+        <div class="preview-meta"><span id="preview-name"></span><button type="button" class="icon-button" id="clear-image" aria-label="Remove selected image">×</button></div>
+      </div>
+      <label class="field-label" for="dataset-select">DETECTION PROFILE</label>
+      <select class="form-select" id="dataset-select" name="dataset_id">
+        {% for dataset in datasets %}
+        <option value="{{ dataset.id }}" data-trained="{{ 'true' if dataset.trained else 'false' }}" data-training-command="{{ dataset.training_command }}" data-availability-reason="{{ dataset.availability_reason }}" data-profile-description="{{ dataset.profile }}" data-image-size="{{ dataset.image_size }}" {% if dataset.id == default_dataset_id %}selected{% endif %}>
+          {{ dataset.display_name }}{% if not dataset.trained %} — Not trained{% endif %}
+        </option>
+        {% endfor %}
+      </select>
+      <p class="profile-description" id="profile-description" aria-live="polite"></p>
+      <div class="profile-suggestion" id="profile-suggestion" aria-live="polite">
+        <span id="profile-suggestion-text">Upload an image for a dimension-based suggestion. The selected profile will not change automatically.</span>
+        <button type="button" class="button button-quiet" id="apply-profile-suggestion" hidden>Select suggestion</button>
+      </div>
+      <fieldset class="sensitivity-field">
+        <legend class="field-label">SENSITIVITY MODE</legend>
+        <div class="sensitivity-switch" role="group" aria-label="Sensitivity mode">
+          <button type="button" class="sensitivity-option is-selected" data-sensitivity="balanced" aria-pressed="true">Balanced</button>
+          <button type="button" class="sensitivity-option" data-sensitivity="high_recall" aria-pressed="false">High recall</button>
+        </div>
+        <p class="sensitivity-note" id="sensitivity-note">Balanced is the default. High recall uses a lower validation-calibrated cutoff and may increase false positives on real images.</p>
+      </fieldset>
+      <div class="model-readiness" id="model-readiness" role="status" aria-live="polite">
+        <span class="readiness-indicator" aria-hidden="true"></span>
+        <div><strong id="model-status-label"></strong><span id="model-hint"></span><code id="training-command" hidden></code></div>
+        <span class="readiness-tag" id="readiness-tag"></span>
+      </div>
+      <button class="button button-primary button-wide" id="analyze-button" type="button" disabled>
+        <span class="button-label">Analyze image</span><span class="button-spinner" aria-hidden="true"></span><span aria-hidden="true">↗</span>
+      </button>
+      <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+      <div class="privacy-note"><span aria-hidden="true">⌑</span><span>Nothing is stored on the server. Optional browser history stays in this browser only.</span></div>
+    </div>
+
+    <div class="result-column">
+      <div class="result-placeholder glass-card" id="result-placeholder">
+        <div class="placeholder-orbit" aria-hidden="true"><span>◎</span></div>
+        <span class="eyebrow">ANALYSIS WORKSPACE</span>
+        <h2>A report will appear here</h2>
+        <p>Choose a trained profile and submit an image to review its statistical estimate, reliability checks and visual aids.</p>
+        <div class="placeholder-steps"><span>01&nbsp; SOURCE</span><i></i><span>02&nbsp; SIGNALS</span><i></i><span>03&nbsp; REPORT</span></div>
+      </div>
+      <div class="result-loading glass-card" id="result-loading" hidden aria-live="polite">
+        <span class="eyebrow">ANALYSIS IN PROGRESS</span>
+        <div class="skeleton-line"></div><div class="skeleton-line short"></div><div class="skeleton-block"></div>
+        <p>Scoring the selected image profile and preparing visual aids…</p>
+      </div>
+      <article class="result-panel glass-card" id="result-panel" hidden aria-busy="false">
+        <div class="result-topline">
+          <div><span class="eyebrow">02 / FORENSIC-STYLE SIGNAL REPORT</span><span class="result-model" id="result-model"></span><span class="model-input-note" id="model-input-note"></span></div>
+          <span class="result-live"><i></i> ANALYSIS COMPLETE</span>
+        </div>
+        <div class="report-image-header">
+          <div class="report-input-visuals">
+            <figure class="input-image-card">
+              <figcaption>Original image · analyzed region</figcaption>
+              <canvas id="original-region-canvas" role="img" aria-label="Original image with the analyzed region marked"></canvas>
+              <span class="input-image-caption" id="region-overlay-label"></span>
+            </figure>
+            <figure class="input-image-card">
+              <figcaption>Processed model input</figcaption>
+              <img id="model-input-image" alt="Exact processed image input used by the selected model">
+              <span class="input-image-caption" id="model-input-size"></span>
+            </figure>
+          </div>
+          <div class="report-image-details">
+            <h2 id="report-file-name">Image report</h2>
+            <dl class="report-metadata">
+              <div><dt>Original resolution</dt><dd id="report-resolution">—</dd></div>
+              <div><dt>Format / file size</dt><dd id="report-file-size">—</dd></div>
+              <div><dt>Model input</dt><dd id="report-analysis-region">—</dd></div>
+              <div><dt>Model / crop size</dt><dd id="report-model-details">—</dd></div>
+            </dl>
+          </div>
+        </div>
+        <section class="feature-findings" aria-labelledby="feature-findings-heading">
+          <div class="feature-findings-heading">
+            <h3 id="feature-findings-heading">What the model looked at</h3>
+            <span>Indicative, not causal</span>
+          </div>
+          <ul id="feature-findings"></ul>
+        </section>
+        <div class="verdict-row">
+          <div class="verdict-copy">
+            <span class="verdict-label" id="verdict-label">CALIBRATED ESTIMATE</span>
+            <h2 class="verdict-text" id="verdict-text">—</h2>
+            <div class="probability-estimate">
+              <strong id="probability-value">0.0%</strong>
+              <span id="probability-value-label">Estimated probability of AI generation</span>
+            </div>
+            <p class="verdict-description" id="verdict-description"></p>
+            <p class="disclaimer" id="disclaimer">Statistical estimate from image signal analysis, not proof of authenticity.</p>
+          </div>
+          <div class="confidence-gauge" id="confidence-gauge" role="progressbar" aria-label="Probability estimate of AI generation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="--threshold-angle:180deg">
+            <div class="gauge-inner"><strong id="confidence-value">0.0%</strong><span id="confidence-label">AI-generation probability</span></div>
+          </div>
+        </div>
+        <div class="probability-row">
+          <div class="probability-labels"><span id="probability-scale-title">PROBABILITY SCALE</span></div>
+          <div class="probability-track-wrap">
+          <div class="probability-track" id="probability-track" aria-label="Probability with decision threshold and inconclusive band">
+            <span class="probability-margin" id="probability-margin"></span><span id="probability-fill"></span><i class="probability-threshold" id="probability-threshold" aria-hidden="true"></i>
+          </div>
+          <span class="probability-threshold-label" id="probability-threshold-label">Decision threshold —</span>
+          </div>
+          <div class="probability-scale"><span>0%</span><span id="threshold-caption">Inconclusive band: —</span><span>100%</span></div>
+        </div>
+
+        <section class="reliability-panel" aria-labelledby="reliability-heading">
+          <div class="reliability-heading">
+            <div><span class="eyebrow">RELIABILITY CHECKS</span><h3 id="reliability-heading">Reliability checks</h3></div>
+            <span class="reliability-level" id="reliability-level">—</span>
+          </div>
+          <p class="reliability-reason" id="reliability-reason"></p>
+          <ul class="reliability-chips" id="reliability-chips" aria-live="polite"></ul>
+          <p class="patch-vote-summary" id="patch-vote-summary"></p>
+          <div class="patch-score-histogram" id="patch-score-histogram" role="img" aria-label="Histogram of patch probability estimates"></div>
+          <span class="patch-histogram-caption">Patch score distribution</span>
+          <div class="model-performance">
+            <span>PROFILE BENCHMARK</span>
+            <strong id="profile-performance">—</strong>
+            <small id="profile-protocol"></small>
+            <button type="button" class="tooltip-trigger" aria-label="About benchmark performance" title="This score does not apply to unseen generators or out-of-domain images.">ⓘ</button>
+          </div>
+        </section>
+
+        <div class="result-actions">
+          <button class="button button-quiet" id="download-report" type="button">Download report · Print / PDF</button>
+          <button class="button button-quiet" id="save-history" type="button">Save to browser history</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section analysis-view-section detector-analysis-section" id="dip-analysis-section">
+  <div class="container">
+    <div class="section-heading compact-heading"><div><div class="eyebrow">03 / VISUAL AIDS</div><h2>Inspect the image signals</h2></div><span class="muted-text">Coarse diagnostics are not causal explanations.</span></div>
+    <div class="analysis-tabs" role="tablist" aria-label="Image signal visual aids">
+      <button class="analysis-tab active" role="tab" aria-selected="true" aria-controls="analysis-panel" id="tab-patch" data-tab="patch">Patch overlay</button>
+      <button class="analysis-tab" role="tab" aria-selected="false" aria-controls="analysis-panel" id="tab-fft" data-tab="fft">FFT</button>
+      <button class="analysis-tab" role="tab" aria-selected="false" aria-controls="analysis-panel" id="tab-radial" data-tab="radial">Radial power</button>
+      <button class="analysis-tab" role="tab" aria-selected="false" aria-controls="analysis-panel" id="tab-noise" data-tab="noise">Noise residual</button>
+      <button class="analysis-tab" role="tab" aria-selected="false" aria-controls="analysis-panel" id="tab-wavelet" data-tab="wavelet">Wavelet</button>
+      <button class="analysis-tab" role="tab" aria-selected="false" aria-controls="analysis-panel" id="tab-lbp" data-tab="lbp">LBP texture</button>
+      <button class="analysis-tab" role="tab" aria-selected="false" aria-controls="analysis-panel" id="tab-edge" data-tab="edge">Edge map</button>
+      <button class="analysis-tab" role="tab" aria-selected="false" aria-controls="analysis-panel" id="tab-ela" data-tab="ela">ELA</button>
+      <button class="analysis-tab" role="tab" aria-selected="false" aria-controls="analysis-panel" id="tab-groups" data-tab="groups" hidden>Feature groups</button>
+    </div>
+    <div class="analysis-view glass-card" id="analysis-panel" role="tabpanel" aria-labelledby="tab-patch">
+      <div class="analysis-view-copy">
+        <span class="eyebrow" id="view-kicker">PATCH-LEVEL VIEW</span>
+        <h3 id="view-title">Overlapping crop scores</h3>
+        <p id="view-description">Color shows coarse patch probability estimates, not a causal explanation.</p>
+        <p class="what-to-look-for"><strong>What to look for:</strong> <span id="view-look-for">Differences between regions; each patch is a separate model-sized input.</span></p>
+        <label class="opacity-control" for="heatmap-opacity">Overlay opacity <output id="heatmap-opacity-value">45%</output><input id="heatmap-opacity" type="range" min="10" max="80" value="45"></label>
+        <p class="evidence-stats" id="evidence-stats"></p>
+      </div>
+      <div class="analysis-image-frame">
+        <div class="image-skeleton" id="analysis-skeleton"></div>
+        <img id="analysis-image" alt="" hidden>
+        <canvas id="patch-heatmap-canvas" hidden aria-label="Coarse overlay of patch score estimates"></canvas>
+        <div class="group-score-chart" id="group-score-chart" hidden aria-label="Indicative group-wise score chart"></div>
+        <p class="analysis-empty" id="analysis-empty">Choose an image and run an analysis to populate this visual aid.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section history-section">
+  <div class="container">
+    <div class="section-heading compact-heading"><div><div class="eyebrow">BROWSER ONLY</div><h2>Session history</h2></div><button class="button button-quiet" id="clear-history" type="button">Clear history</button></div>
+    <p class="history-note">History stays in this browser's localStorage. Thumbnails are reduced copies; nothing is sent to or stored on the server.</p>
+    <div class="history-list" id="history-list" aria-live="polite"><p class="history-empty">No saved analyses in this browser session.</p></div>
+  </div>
+</section>
+{% endblock %}

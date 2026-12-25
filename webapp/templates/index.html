@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}SignalSight — AI Image Analysis{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <div class="eyebrow"><span class="status-dot"></span> DIGITAL IMAGE PROCESSING + ML</div>
+      <h1>See the signal<br>behind the <span class="gradient-text">image.</span></h1>
+      <p class="hero-lede">Inspect interpretable frequency, texture, noise and edge signals, with classical ML profiles and a CIFAKE CNN option.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/detector">Try the detector <span aria-hidden="true">↗</span></a>
+        <a class="button button-quiet" href="/theory">Explore the methods</a>
+      </div>
+      <div class="hero-proof"><span class="proof-line"></span><span>One image. Six views into its digital fingerprint.</span></div>
+    </div>
+    <div class="hero-visual reveal" aria-label="Illustration of image frequency analysis">
+      <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+      <div class="visual-card visual-image-card">
+        <div class="visual-image">
+          <div class="visual-landscape sky"></div><div class="visual-landscape mountain"></div><div class="visual-landscape foreground"></div>
+          <span class="visual-crosshair crosshair-one"></span><span class="visual-crosshair crosshair-two"></span>
+        </div>
+        <div class="visual-card-footer"><span>INPUT IMAGE</span><span class="mono">256 × 256</span></div>
+      </div>
+      <div class="visual-card spectrum-card">
+        <div class="spectrum-label"><span>FFT MAGNITUDE</span><span class="signal-pill">LIVE VIEW</span></div>
+        <div class="spectrum-grid" aria-hidden="true">
+          {% for item in range(64) %}<i style="--v: {{ ((item * 17 + 23) % 87) + 10 }}%"></i>{% endfor %}
+        </div>
+        <div class="spectrum-axis"><span>LOW FREQUENCY</span><span>HIGH</span></div>
+      </div>
+      <div class="float-chip chip-noise"><span class="chip-icon">∿</span><span>Noise residual</span><b>03</b></div>
+      <div class="float-chip chip-edge"><span class="chip-icon">⌁</span><span>Edge map</span><b>05</b></div>
+      <div class="visual-caption">A transparent pipeline, from pixels to prediction.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div><div class="eyebrow">THE FEATURE LENS</div><h2>Six classical techniques.<br><span class="muted-text">One interpretable result.</span></h2></div>
+      <a class="text-link" href="/theory">How each method works <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="technique-grid">
+      <article class="technique-card glass-card reveal"><div class="technique-icon icon-fft">F<span>↗</span></div><h3>Frequency</h3><p>FFT, spectral peaks and block-DCT statistics reveal periodic artifacts.</p><span class="mono card-index">01 / FFT</span></article>
+      <article class="technique-card glass-card reveal"><div class="technique-icon icon-noise">∿</div><h3>Noise</h3><p>Denoising residuals expose differences in sensor-like high-frequency detail.</p><span class="mono card-index">02 / RESIDUAL</span></article>
+      <article class="technique-card glass-card reveal"><div class="technique-icon icon-wavelet">◩</div><h3>Wavelet</h3><p>Multi-scale subbands summarize horizontal, vertical and diagonal detail.</p><span class="mono card-index">03 / DWT</span></article>
+      <article class="technique-card glass-card reveal"><div class="technique-icon icon-texture">▦</div><h3>Texture</h3><p>LBP and co-occurrence matrices quantify local patterns and repetition.</p><span class="mono card-index">04 / LBP + GLCM</span></article>
+      <article class="technique-card glass-card reveal"><div class="technique-icon icon-edge">⌁</div><h3>Edge</h3><p>Sobel, Laplacian and Canny describe gradients and edge structure.</p><span class="mono card-index">05 / GRADIENT</span></article>
+      <article class="technique-card glass-card reveal"><div class="technique-icon icon-color">◉</div><h3>Color</h3><p>RGB/HSV histograms and channel relationships reveal palette statistics.</p><span class="mono card-index">06 / RGB + HSV</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container stats-grid">
+    <div class="stat-item reveal"><span class="stat-value" data-count="{{ statistics.registered_datasets }}">0</span><span class="stat-label">registered datasets</span></div>
+    <div class="stat-item reveal"><span class="stat-value stat-word">32–256 px</span><span class="stat-label">profile input sizes</span></div>
+    <div class="stat-item reveal"><span class="stat-value mono" data-count="{{ statistics.feature_count }}">0</span><span class="stat-label">DIP feature signals</span></div>
+    <div class="stat-item reveal"><span class="stat-value stat-word">Research</span><span class="stat-label">educational signal analysis</span></div>
+  </div>
+</section>
+
+<section class="section home-cta-section">
+  <div class="container cta-panel glass-card reveal">
+    <div><div class="eyebrow">READY TO INSPECT?</div><h2>Turn pixels into evidence.</h2><p>Upload an image and explore its frequency, residual, texture and edge views.</p></div>
+    <a class="button button-primary" href="/detector">Open the detector <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+{% endblock %}

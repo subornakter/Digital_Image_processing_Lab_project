@@ -1,0 +1,22 @@
+{
+  "fake": {
+    "count": 5000,
+    "size_distribution": {
+      "256x256": 5000
+    },
+    "format_distribution": {
+      "jpg": 5000
+    },
+    "unreadable": 0
+  },
+  "real": {
+    "count": 5000,
+    "size_distribution": {
+      "256x256": 5000
+    },
+    "format_distribution": {
+      "jpg": 5000
+    },
+    "unreadable": 0
+  }
+}

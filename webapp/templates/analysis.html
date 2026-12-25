@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Results & Analysis — SignalSight{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero">
+  <div class="container analysis-hero-row">
+    <div><div class="eyebrow"><span class="status-dot"></span> EXPERIMENT DASHBOARD</div><h1>Read the <span class="gradient-text">evidence.</span></h1><p>See which model and benchmark produced these metrics, then inspect robustness and frequency ablations.</p></div>
+    <label class="dataset-toggle-label" for="analysis-dataset">ACTIVE DATASET
+      <select id="analysis-dataset" class="form-select">
+        {% for dataset in datasets %}<option value="{{ dataset.id }}">{{ dataset.name }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+</section>
+<section class="section dashboard-section">
+  <div class="container">
+    <div class="dashboard-status glass-card" id="analysis-status" role="status" aria-live="polite"><span class="status-dot"></span><span>Loading saved experiment results…</span></div>
+    <section class="provenance-panel glass-card" aria-label="Selected evaluation provenance">
+      <div class="chart-heading"><div><span class="eyebrow">EVALUATION PROVENANCE</span><h2 id="provenance-title">Selected model</h2></div><span class="chart-unit" id="provenance-threshold">Threshold —</span></div>
+      <div class="provenance-grid">
+        <div><span>MODEL</span><strong id="provenance-model">—</strong></div>
+        <div><span>TRAINING SOURCE</span><strong id="provenance-train">—</strong></div>
+        <div><span>TRAINING SAMPLES</span><strong id="provenance-training-count">—</strong></div>
+        <div><span>EVALUATION SOURCE</span><strong id="provenance-test">—</strong></div>
+        <div><span>TEST SAMPLES</span><strong id="provenance-count">—</strong></div>
+      </div>
+      <p id="provenance-note">These are benchmark-set results for the selected profile, not a history of user uploads. Uploads are temporary and are not retained.</p>
+      <p class="metric-protocol-warning" id="metric-protocol-warning" role="note">Accuracy values are only comparable when their evaluation protocols match.</p>
+      <div class="table-scroll threshold-table-wrap">
+        <table class="data-table"><thead><tr><th>Operating point</th><th>Fake cutoff</th><th>Test accuracy</th><th>Fake recall</th><th>Real false alarms</th><th>Generated images missed</th><th>Evaluation protocol</th></tr></thead><tbody id="threshold-comparison-body"><tr><td colspan="7" class="table-empty">Threshold comparison unavailable.</td></tr></tbody></table>
+      </div>
+    </section>
+    <div class="dashboard-grid">
+      <article class="dashboard-card glass-card dashboard-wide"><div class="chart-heading"><div><span class="eyebrow">DIP FEATURE BASELINE</span><h2>Which handcrafted feature group works best?</h2></div><span class="chart-unit">Random Forest · not necessarily active model</span></div><p class="gallery-note">This isolates classical DIP feature groups. It is an internal holdout baseline, not an attribution chart for a CNN.</p><p class="metric-protocol-warning" id="ablation-protocol">Accuracy protocol: internal holdout from train records.</p><div class="chart-wrap"><canvas id="ablation-chart" aria-label="Accuracy bar chart comparing classical feature groups"></canvas><div class="empty-state" id="ablation-empty" hidden>No feature-ablation table is available for this profile yet.</div></div></article>
+      <article class="dashboard-card glass-card dashboard-wide"><div class="chart-heading"><div><span class="eyebrow">IMAGE-PROCESSING ROBUSTNESS</span><h2>What happens after image processing?</h2></div><span class="chart-unit">Accuracy & fake recall</span></div><p class="metric-protocol-warning" id="robustness-protocol">Robustness protocol: shown with selected profile provenance.</p><div class="chart-wrap"><canvas id="robustness-chart" aria-label="Line chart of detector accuracy and fake recall after compression, blur, resize and noise"></canvas><div class="empty-state" id="robustness-empty" hidden>Run `python main.py diagnostics --dataset …` to create robustness results.</div></div></article>
+      <article class="dashboard-card glass-card"><div class="chart-heading"><div><span class="eyebrow">FREQUENCY ABLATION</span><h2>FFT band evidence</h2></div><span class="chart-unit">Accuracy / fake recall</span></div><p class="metric-protocol-warning" id="frequency-protocol">Frequency ablation protocol: shown with selected profile provenance.</p><div class="chart-wrap"><canvas id="frequency-chart" aria-label="Bar chart comparing clean, low-pass, high-pass and band-pass detector performance"></canvas><div class="empty-state" id="frequency-empty" hidden>Run diagnostics to create FFT ablation results.</div></div></article>
+      <article class="dashboard-card glass-card"><div class="chart-heading"><div><span class="eyebrow">CLASSICAL RESOLUTION STUDY</span><h2>Accuracy by crop size</h2></div><span class="chart-unit">Historical RF baseline</span></div><p class="metric-protocol-warning">Accuracy protocol: internal holdout from train records.</p><div class="chart-wrap"><canvas id="resolution-chart" aria-label="Line chart of classical baseline accuracy by image resolution"></canvas></div></article>
+      <article class="dashboard-card glass-card"><div class="chart-heading"><div><span class="eyebrow">TEST SET</span><h2>Confusion matrix</h2></div></div><p class="metric-protocol-warning" id="confusion-protocol">Protocol: selected profile evaluation split.</p><div class="chart-wrap"><canvas id="confusion-chart" aria-label="Confusion counts for labeled benchmark images"></canvas></div></article>
+      <article class="dashboard-card glass-card dashboard-wide"><div class="chart-heading"><div><span class="eyebrow">DISCRIMINATION</span><h2>Receiver operating characteristic</h2></div><span class="chart-unit" id="roc-score">ROC-AUC —</span></div><div class="chart-wrap chart-wrap-short"><canvas id="roc-chart" aria-label="ROC curve comparing true-positive and false-positive rates"></canvas></div></article>
+      <article class="dashboard-card glass-card"><div class="chart-heading"><div><span class="eyebrow">CLASSICAL MODEL EXPLANATION</span><h2>Random Forest feature importance</h2></div></div><p class="gallery-note">This belongs to the handcrafted-feature Random Forest baseline, not to the active CNN profile.</p><div class="chart-wrap"><canvas id="importance-chart" aria-label="Horizontal bar chart of baseline Random Forest feature importance"></canvas></div></article>
+      <article class="dashboard-card glass-card dashboard-wide"><div class="chart-heading"><div><span class="eyebrow">FREQUENCY SIGNATURE</span><h2>Average FFT & radial spectrum</h2></div><a class="text-link" id="spectral-link" href="#" target="_blank" rel="noopener">Open full figure ↗</a></div><div class="spectral-preview"><img id="spectral-image" alt="Average FFT spectra for real and generated classes and radial power curves" hidden><div id="spectral-empty" class="empty-state">Spectral plots are created when the experiments are run.</div></div></article>
+      <article class="dashboard-card glass-card dashboard-wide"><div class="chart-heading"><div><span class="eyebrow">DOMAIN SHIFT</span><h2>Cross-dataset DIP baseline</h2></div><span class="chart-unit">Random Forest · separate from active profiles</span></div><p class="metric-protocol-warning">Warning: in-domain and cross-dataset values use different evaluation domains/protocols; do not compare them as one leaderboard.</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Train → test</th><th>In-domain accuracy</th><th>Cross-dataset accuracy</th><th>Accuracy drop</th><th>Protocol context</th></tr></thead><tbody id="cross-table-body"><tr><td colspan="5" class="table-empty">Run the two-dataset experiments to populate this table.</td></tr></tbody></table></div></article>
+      <article class="dashboard-card glass-card dashboard-wide"><div class="chart-heading"><div><span class="eyebrow">BENCHMARK FAILURE CASES</span><h2>Examples the model got wrong</h2></div><span class="chart-unit">No upload history</span></div><p class="gallery-note">These are held-out benchmark examples, not user uploads. A thumbnail illustrates an error but does not explain its cause.</p><div class="failure-gallery" id="failure-gallery"><div class="empty-state">Run diagnostics to generate failure examples.</div></div></article>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+{% endblock %}

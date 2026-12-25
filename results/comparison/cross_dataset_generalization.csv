@@ -1,0 +1,3 @@
+train_dataset,test_dataset,crop_size,feature_group,model,in_domain_accuracy,cross_dataset_accuracy,accuracy_drop,accuracy_drop_percentage_points,cross_dataset_roc_auc
+cifake,highres_faces,32,all,random_forest,0.9126666666666666,0.4726,0.4400666666666666,44.00666666666666,0.47037236
+highres_faces,cifake,32,all,random_forest,0.6926666666666667,0.5025,0.1901666666666667,19.01666666666667,0.5639091199999999

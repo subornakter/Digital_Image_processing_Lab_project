@@ -1,0 +1,6 @@
+/data/
+.venv/
+.venv310/
+__pycache__/
+*.py[cod]
+.pytest_cache/

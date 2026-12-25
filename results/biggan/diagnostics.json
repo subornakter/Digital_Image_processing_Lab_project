@@ -1,0 +1,133 @@
+{
+  "dataset_id": "biggan",
+  "model": "gradient_boosting",
+  "model_type": "classical_ml",
+  "crop_size": 128,
+  "evaluation_protocol": "internal_train_holdout",
+  "sample_count": 100,
+  "threshold": 0.4210868318550223,
+  "sensitivity": "high_recall",
+  "robustness": [
+    {
+      "condition": "clean",
+      "sensitivity": "high_recall",
+      "threshold": 0.4210868318550223,
+      "accuracy": 0.99,
+      "precision": 0.9803921568627451,
+      "fake_recall": 1.0,
+      "roc_auc": 1.0,
+      "sample_count": 100
+    },
+    {
+      "condition": "jpeg_q90",
+      "sensitivity": "high_recall",
+      "threshold": 0.4210868318550223,
+      "accuracy": 0.97,
+      "precision": 0.9795918367346939,
+      "fake_recall": 0.96,
+      "roc_auc": 0.9984,
+      "sample_count": 100
+    },
+    {
+      "condition": "jpeg_q70",
+      "sensitivity": "high_recall",
+      "threshold": 0.4210868318550223,
+      "accuracy": 0.93,
+      "precision": 1.0,
+      "fake_recall": 0.86,
+      "roc_auc": 0.998,
+      "sample_count": 100
+    },
+    {
+      "condition": "jpeg_q50",
+      "sensitivity": "high_recall",
+      "threshold": 0.4210868318550223,
+      "accuracy": 0.85,
+      "precision": 0.926829268292683,
+      "fake_recall": 0.76,
+      "roc_auc": 0.9736,
+      "sample_count": 100
+    },
+    {
+      "condition": "gaussian_blur",
+      "sensitivity": "high_recall",
+      "threshold": 0.4210868318550223,
+      "accuracy": 0.56,
+      "precision": 1.0,
+      "fake_recall": 0.12,
+      "roc_auc": 0.7976,
+      "sample_count": 100
+    },
+    {
+      "condition": "resize_75_percent",
+      "sensitivity": "high_recall",
+      "threshold": 0.4210868318550223,
+      "accuracy": 0.73,
+      "precision": 0.96,
+      "fake_recall": 0.48,
+      "roc_auc": 0.9136,
+      "sample_count": 100
+    },
+    {
+      "condition": "gaussian_noise",
+      "sensitivity": "high_recall",
+      "threshold": 0.4210868318550223,
+      "accuracy": 0.75,
+      "precision": 1.0,
+      "fake_recall": 0.5,
+      "roc_auc": 0.9704,
+      "sample_count": 100
+    }
+  ],
+  "frequency_ablation": [
+    {
+      "condition": "clean",
+      "sensitivity": "high_recall",
+      "threshold": 0.4210868318550223,
+      "accuracy": 0.99,
+      "precision": 0.9803921568627451,
+      "fake_recall": 1.0,
+      "roc_auc": 1.0,
+      "sample_count": 100
+    },
+    {
+      "condition": "fft_low_pass",
+      "sensitivity": "high_recall",
+      "threshold": 0.4210868318550223,
+      "accuracy": 0.57,
+      "precision": 0.8888888888888888,
+      "fake_recall": 0.16,
+      "roc_auc": 0.7516,
+      "sample_count": 100
+    },
+    {
+      "condition": "fft_high_pass",
+      "sensitivity": "high_recall",
+      "threshold": 0.4210868318550223,
+      "accuracy": 0.84,
+      "precision": 0.9722222222222222,
+      "fake_recall": 0.7,
+      "roc_auc": 0.9532,
+      "sample_count": 100
+    },
+    {
+      "condition": "fft_band_pass",
+      "sensitivity": "high_recall",
+      "threshold": 0.4210868318550223,
+      "accuracy": 0.58,
+      "precision": 0.8333333333333334,
+      "fake_recall": 0.2,
+      "roc_auc": 0.5115999999999999,
+      "sample_count": 100
+    }
+  ],
+  "failure_cases": [
+    {
+      "type": "false_positive",
+      "actual": "real",
+      "fake_probability": 0.5370842032550996,
+      "image": "/results/biggan/failure_cases/false_positive-1.jpg"
+    }
+  ],
+  "failure_case_note": "Examples are benchmark errors; they do not establish why a prediction was wrong."
+}

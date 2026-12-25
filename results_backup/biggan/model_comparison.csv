@@ -1,0 +1,5 @@
+model,cross_validation_roc_auc,validation_roc_auc,validation_accuracy,best_parameters
+svm,0.9952526757767205,0.997318899413622,0.9731363331094695,"{""classifier__C"": 10.0, ""classifier__gamma"": ""scale""}"
+logistic_regression,0.9924817965768354,0.9973134866937303,0.9764942914707858,"{""classifier__C"": 10.0}"
+gradient_boosting,0.9956531148656179,0.9971565178168695,0.9764942914707858,"{""classifier__learning_rate"": 0.1, ""classifier__n_estimators"": 100}"
+random_forest,0.9940847871532212,0.9966513306269734,0.9711215580926796,"{""classifier__max_features"": ""sqrt"", ""classifier__n_estimators"": 200}"

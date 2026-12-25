@@ -1,0 +1,45 @@
+{
+  "dataset_id": "biggan",
+  "audit_type": "processed_image_shortcut_baseline",
+  "real_mode": "downscale",
+  "reencode_jpeg_quality": 90,
+  "processed_image_rule": "real: whole-image INTER_AREA resize to 128x128; skip if the original short side is below 128",
+  "fake_image_rule": "leave geometry unchanged",
+  "jpeg_rule": "both classes are JPEG-round-tripped in memory at the same quality",
+  "feature_columns": [
+    "reencoded_jpeg_bytes",
+    "mean_intensity",
+    "std_intensity",
+    "laplacian_variance",
+    "original_width",
+    "original_height",
+    "original_aspect_ratio",
+    "original_pixel_count"
+  ],
+  "sample_count": 9925,
+  "class_counts": {
+    "real": 4925,
+    "fake": 5000
+  },
+  "skipped_count": {
+    "real": 75,
+    "fake": 0
+  },
+  "train_fraction": 0.75,
+  "test_fraction": 0.25,
+  "seed": 42,
+  "warning_threshold_accuracy": 0.65,
+  "warning": true,
+  "models": {
+    "LogisticRegression": {
+      "accuracy": 0.9979854955680902,
+      "roc_auc": 0.9999974025974026,
+      "test_sample_count": 2482
+    },
+    "RandomForestClassifier": {
+      "accuracy": 1.0,
+      "roc_auc": 1.0,
+      "test_sample_count": 2482
+    }
+  }
+}

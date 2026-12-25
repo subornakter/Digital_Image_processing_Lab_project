@@ -1,0 +1,26 @@
+{
+  "biggan": {
+    "dataset_id": "biggan",
+    "jpeg_quality": 90,
+    "before": {
+      "best_model": "gradient_boosting",
+      "evaluation_split": "stratified holdout from supplied training records",
+      "sample_count": 1489,
+      "accuracy": 0.9825386165211552,
+      "precision": 0.9788359788359788,
+      "recall": 0.9866666666666667,
+      "f1": 0.9827357237715804,
+      "roc_auc": 0.9990275146594497
+    },
+    "after": {
+      "best_model": "svm",
+      "evaluation_split": "stratified holdout from supplied training records",
+      "sample_count": 1489,
+      "accuracy": 0.9570181329751511,
+      "precision": 0.9319899244332494,
+      "recall": 0.9866666666666667,
+      "f1": 0.9585492227979274,
+      "roc_auc": 0.9953107803337844
+    }
+  }
+}

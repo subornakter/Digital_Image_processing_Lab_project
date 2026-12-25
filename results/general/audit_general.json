@@ -1,0 +1,174 @@
+{
+  "dataset_id": "general",
+  "audit_scope": "all supplied records",
+  "jpeg_quality": 90,
+  "generators": {
+    "DALLE3": {
+      "image_count": 600,
+      "format_distribution": {
+        "jpeg": 600
+      },
+      "width_distribution": {
+        "min": 270,
+        "median": 270.0,
+        "max": 351
+      },
+      "height_distribution": {
+        "min": 270,
+        "median": 270.0,
+        "max": 351
+      },
+      "file_size_bytes": {
+        "min": 14347,
+        "median": 34365.0,
+        "max": 66681
+      },
+      "unreadable_count": 0
+    },
+    "MS_COCO": {
+      "image_count": 3000,
+      "format_distribution": {
+        "jpeg": 3000
+      },
+      "width_distribution": {
+        "min": 240,
+        "median": 640.0,
+        "max": 640
+      },
+      "height_distribution": {
+        "min": 128,
+        "median": 480.0,
+        "max": 640
+      },
+      "file_size_bytes": {
+        "min": 5742,
+        "median": 95232.0,
+        "max": 326840
+      },
+      "unreadable_count": 0
+    },
+    "Midjourney": {
+      "image_count": 600,
+      "format_distribution": {
+        "jpeg": 600
+      },
+      "width_distribution": {
+        "min": 436,
+        "median": 436.0,
+        "max": 436
+      },
+      "height_distribution": {
+        "min": 436,
+        "median": 436.0,
+        "max": 436
+      },
+      "file_size_bytes": {
+        "min": 16200,
+        "median": 45621.5,
+        "max": 85155
+      },
+      "unreadable_count": 0
+    },
+    "SD21": {
+      "image_count": 600,
+      "format_distribution": {
+        "jpeg": 600
+      },
+      "width_distribution": {
+        "min": 768,
+        "median": 768.0,
+        "max": 768
+      },
+      "height_distribution": {
+        "min": 768,
+        "median": 768.0,
+        "max": 768
+      },
+      "file_size_bytes": {
+        "min": 16632,
+        "median": 167867.5,
+        "max": 316237
+      },
+      "unreadable_count": 0
+    },
+    "SD3": {
+      "image_count": 600,
+      "format_distribution": {
+        "jpeg": 600
+      },
+      "width_distribution": {
+        "min": 1024,
+        "median": 1024.0,
+        "max": 1024
+      },
+      "height_distribution": {
+        "min": 1024,
+        "median": 1024.0,
+        "max": 1024
+      },
+      "file_size_bytes": {
+        "min": 34221,
+        "median": 247854.0,
+        "max": 862892
+      },
+      "unreadable_count": 0
+    },
+    "SDXL": {
+      "image_count": 600,
+      "format_distribution": {
+        "jpeg": 600
+      },
+      "width_distribution": {
+        "min": 1024,
+        "median": 1024.0,
+        "max": 1024
+      },
+      "height_distribution": {
+        "min": 1024,
+        "median": 1024.0,
+        "max": 1024
+      },
+      "file_size_bytes": {
+        "min": 45641,
+        "median": 218269.5,
+        "max": 434162
+      },
+      "unreadable_count": 0
+    }
+  },
+  "expected_generators": [
+    "SD21",
+    "SDXL",
+    "SD3",
+    "DALLE3",
+    "Midjourney"
+  ],
+  "source_metadata_shortcut_baseline": {
+    "LogisticRegression": {
+      "accuracy": 0.9533333333333334,
+      "roc_auc": 0.9585191111111111,
+      "test_sample_count": 1500
+    },
+    "RandomForestClassifier": {
+      "accuracy": 1.0,
+      "roc_auc": 1.0,
+      "test_sample_count": 1500
+    }
+  },
+  "processed_image_shortcut_baseline": {
+    "LogisticRegression": {
+      "accuracy": 0.9313333333333333,
+      "roc_auc": 0.9578826666666665,
+      "test_sample_count": 1500
+    },
+    "RandomForestClassifier": {
+      "accuracy": 1.0,
+      "roc_auc": 1.0,
+      "test_sample_count": 1500
+    }
+  },
+  "warning_threshold_accuracy": 0.65,
+  "warning": true,
+  "audit_passed": false,
+  "status": "shortcut-affected"
+}

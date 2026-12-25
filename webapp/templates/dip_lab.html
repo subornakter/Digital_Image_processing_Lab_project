@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}DIP Lab — SignalSight{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero">
+  <div class="container">
+    <div class="eyebrow"><span class="status-dot"></span> INTERACTIVE DIGITAL IMAGE PROCESSING</div>
+    <h1>Explore image <span class="gradient-text">signals.</span></h1>
+    <p>Apply classical spatial, noise-reduction, edge, histogram, frequency, wavelet and residual operations to a temporary image.</p>
+  </div>
+</section>
+<section class="section dip-lab-section">
+  <div class="container">
+    <div class="dip-lab-layout">
+      <aside class="glass-card dip-lab-controls">
+        <span class="eyebrow">01 / INPUT & OPERATION</span>
+        <h2>Choose an operation</h2>
+        <label class="field-label" for="dip-image-input">IMAGE</label>
+        <input id="dip-image-input" type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp">
+        <label class="field-label" for="dip-operation">DIP OPERATION</label>
+        <select class="form-select" id="dip-operation">
+          <optgroup label="Spatial filters">
+            <option value="gaussian">Gaussian blur</option>
+            <option value="median">Median filter</option>
+            <option value="bilateral">Bilateral filter</option>
+          </optgroup>
+          <optgroup label="Denoise & enhance">
+            <option value="nlm_denoise">Noise reduction (Non-local means)</option>
+          </optgroup>
+          <optgroup label="Edges">
+            <option value="sobel">Sobel gradient</option>
+            <option value="laplacian">Laplacian</option>
+            <option value="canny">Canny edges</option>
+          </optgroup>
+          <optgroup label="Frequency & multi-scale">
+            <option value="histogram_equalization">Histogram equalization</option>
+            <option value="fft_low_pass">FFT low-pass</option>
+            <option value="fft_high_pass">FFT high-pass</option>
+            <option value="fft_band_pass">FFT band-pass</option>
+            <option value="wavelet">Wavelet decomposition</option>
+            <option value="noise_residual">Wavelet noise residual</option>
+          </optgroup>
+        </select>
+        <div class="dip-parameter" data-param="kernel">
+          <label class="field-label" for="dip-kernel">KERNEL SIZE <output id="dip-kernel-value">5</output></label>
+          <input id="dip-kernel" type="range" min="1" max="31" step="2" value="5">
+        </div>
+        <div class="dip-parameter" data-param="denoise" hidden>
+          <label class="field-label" for="dip-denoise-strength">NOISE REDUCTION STRENGTH <output id="dip-denoise-strength-value">10</output></label>
+          <input id="dip-denoise-strength" type="range" min="1" max="20" step="1" value="10">
+          <small>Higher strength removes more noise but may soften fine details.</small>
+        </div>
+        <div class="dip-parameter" data-param="frequency" hidden>
+          <label class="field-label" for="dip-low-cut">LOW FREQUENCY CUT <output id="dip-low-value">0.08</output></label>
+          <input id="dip-low-cut" type="range" min="0.02" max="0.48" step="0.01" value="0.08">
+          <label class="field-label" for="dip-high-cut">HIGH FREQUENCY CUT <output id="dip-high-value">0.20</output></label>
+          <input id="dip-high-cut" type="range" min="0.03" max="0.50" step="0.01" value="0.20">
+          <small>Radial frequency is measured in cycles per pixel (Nyquist = 0.5).</small>
+        </div>
+        <div class="dip-parameter" data-param="wavelet" hidden>
+          <label class="field-label" for="dip-wavelet-level">WAVELET LEVEL <output id="dip-wavelet-value">2</output></label>
+          <input id="dip-wavelet-level" type="range" min="1" max="4" step="1" value="2">
+        </div>
+        <div class="dip-parameter" data-param="canny" hidden>
+          <label class="field-label" for="dip-canny-low">CANNY LOW THRESHOLD <output id="dip-canny-low-value">50</output></label>
+          <input id="dip-canny-low" type="range" min="0" max="254" step="1" value="50">
+          <label class="field-label" for="dip-canny-high">CANNY HIGH THRESHOLD <output id="dip-canny-high-value">150</output></label>
+          <input id="dip-canny-high" type="range" min="1" max="255" step="1" value="150">
+        </div>
+        <button class="button button-primary button-wide" id="dip-run" type="button" disabled>Run operation</button>
+        <p class="form-message" id="dip-message" role="status" aria-live="polite"></p>
+        <p class="privacy-note"><span aria-hidden="true">⌑</span><span>Uploads are processed in memory for this request. DIP Lab does not save an image history.</span></p>
+      </aside>
+      <div class="glass-card dip-lab-results">
+        <div class="dip-result-heading"><div><span class="eyebrow">02 / TRANSFORM RESULT</span><h2 id="dip-result-title">Your output will appear here</h2></div><span id="dip-dimensions" class="chart-unit"></span></div>
+        <div class="dip-image-grid">
+          <figure><figcaption>ORIGINAL</figcaption><img id="dip-original" alt="Original selected image"></figure>
+          <figure><figcaption>PROCESSED OUTPUT</figcaption><img id="dip-output" alt="Processed DIP output" hidden><div class="dip-empty" id="dip-empty">Upload an image to get started.</div></figure>
+        </div>
+        <figure class="dip-mask-figure" id="dip-mask-figure" hidden><figcaption>FFT FILTER MASK</figcaption><img id="dip-mask" alt="Applied centered frequency filter mask"></figure>
+        <div class="dip-histogram-wrap" id="dip-histogram-wrap" hidden><span class="eyebrow">LUMINANCE HISTOGRAM · BEFORE / AFTER</span><div class="histogram-legend"><span>BEFORE</span><span>AFTER</span></div><canvas id="dip-histogram" aria-label="Before and after luminance histogram"></canvas></div>
+        <p class="dip-result-note" id="dip-result-note">Use the controls to inspect how a selected operation changes the image representation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

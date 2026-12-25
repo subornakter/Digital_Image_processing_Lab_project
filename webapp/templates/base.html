@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="SignalSight analyzes image frequency, noise, texture, edges and color with classical digital image processing.">
+  <title>{% block title %}SignalSight — Image Analysis{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', path='assets/favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v=4">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="SignalSight home">
+        <span class="brand-mark" aria-hidden="true"><img src="{{ url_for('static', path='assets/logo.png') }}" alt=""></span>
+        <span class="brand-copy">SignalSight<span>IMAGE SIGNALS</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="primary-navigation">
+        <a href="/" class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+        <a href="/detector" class="{% if active_page == 'detector' %}active{% endif %}">Detector</a>
+        <a href="/analysis" class="{% if active_page == 'analysis' %}active{% endif %}">Analysis</a>
+        <a href="/dip-lab" class="{% if active_page == 'dip_lab' %}active{% endif %}">DIP Lab</a>
+        <a href="/theory" class="{% if active_page == 'theory' %}active{% endif %}">DIP Theory</a>
+        <a href="/about" class="{% if active_page == 'about' %}active{% endif %}">About</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle color theme">
+          <span class="theme-icon" aria-hidden="true">☼</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="/" aria-label="SignalSight home">
+        <span class="brand-mark" aria-hidden="true"><img src="{{ url_for('static', path='assets/logo.png') }}" alt=""></span>
+        <span class="brand-copy">SignalSight<span>IMAGE SIGNALS</span></span>
+      </a>
+      <p>Classical image processing. Interpretable signals.</p>
+      <span class="footer-note">Digital Image Processing project</span>
+    </div>
+  </footer>
+  {% block page_scripts %}{% endblock %}
+  <script src="{{ url_for('static', path='js/app.js') }}?v=6" defer></script>
+</body>
+</html>
