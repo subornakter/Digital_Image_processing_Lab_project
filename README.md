@@ -8,6 +8,23 @@ Instead of relying only on visual appearance, SignalSight examines image signals
 
 The system also provides an interactive web application for image analysis, visual reports, benchmarking, and experimenting with digital image processing techniques.
 
+---
+
+## Table of Contents
+
+- [Key Features](#key-features)
+- [Technologies Used](#technologies-used)
+- [Datasets](#datasets)
+- [Methodology](#methodology)
+- [Installation and Setup](#installation-and-setup)
+- [Usage](#usage)
+- [Evaluation](#evaluation)
+- [Limitations](#limitations)
+- [Future Work](#future-work)
+- [Author](#author)
+
+---
+
 ## Key Features
 
 - **AI Image Detection:** Analyze uploaded images and estimate whether they are real or AI-generated.
@@ -23,6 +40,8 @@ The system also provides an interactive web application for image analysis, visu
 - **Performance Evaluation:** Generate accuracy, precision, recall, F1-score, confusion matrices, and ROC curves.
 - **Robustness Testing:** Evaluate the effects of JPEG compression, resizing, blur, and noise.
 
+---
+
 ## Technologies Used
 
 | Category | Technologies |
@@ -35,6 +54,8 @@ The system also provides an interactive web application for image analysis, visu
 | Web Application | Flask |
 | Dataset Management | KaggleHub, Hugging Face |
 
+---
+
 ## Datasets
 
 SignalSight uses three datasets to investigate AI-generated image detection across different image types and resolutions.
@@ -45,123 +66,130 @@ SignalSight uses three datasets to investigate AI-generated image detection acro
 | High-Resolution Faces | 256×256 | Real and AI-generated face analysis |
 | BigGAN / GenImage | 128×128 | ImageNet-style real and generated image analysis |
 
+---
+
 ## Methodology
 
-The project follows a signal-based image analysis approach.
+```text
+Input Image
+    ↓
+Preprocessing
+    ↓
+Feature Extraction (Frequency, Noise, Texture, Edge, Wavelet, Color)
+    ↓
+ML Classifiers  |  CNN Baseline
+    ↓
+Performance Evaluation
+    ↓
+Real / AI-Generated Estimate
+```
 
 1. **Image Preprocessing:** Prepare images for feature extraction.
 2. **Feature Extraction:** Analyze frequency, noise, texture, edges, wavelets, and color.
-3. **Model Training:** Train classical machine learning classifiers using extracted features.
+3. **Model Training:** Train classical machine learning classifiers using the extracted features.
 4. **Deep Learning Baseline:** Train a CNN model for comparative evaluation.
 5. **Performance Evaluation:** Evaluate models using standard classification metrics.
 6. **Image Prediction:** Generate a statistical estimate for uploaded images.
 
-## Installation & Setup
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3
+- pip
+- Git
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/subornakter/Digital_Image_processing_Lab_project.git
 cd Digital_Image_processing_Lab_project
+```
+
 ### 2. Create a Virtual Environment
 
 ```bash
-python -m venv .venv
+python -m venv venv
+```
 
-### 3. Activate the Environment
-
-**Windows:**
-
-```bash
-.venv\Scripts\activate
-
-### 4. Install Dependencies
+Activate it on Windows:
 
 ```bash
-python -m pip install --upgrade pip
+venv\Scripts\activate
+```
+
+Activate it on macOS or Linux:
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-### 5. Download a Dataset
-
-For example, to download the CIFAKE dataset:
-
-```bash
-python main.py download --dataset cifake
-python main.py download --dataset highres_faces
-python main.py download --dataset biggan
-### 6. Run the Web Application
+### 4. Run the Application
 
 ```bash
-python main.py serve
+python app.py
+```
 
-## **Project Structure**
+Then open `http://127.0.0.1:5000` in your browser.
 
-```plaintext
-SignalSight/
-│
-├── config.py
-├── main.py
-├── requirements.txt
-├── README.md
-│
-├── data/
-├── features/
-├── models/
-├── results/
-│
-├── notebooks/
-│   └── 01_exploration.ipynb
-│
-├── src/
-│   ├── features/
-│   │   ├── color.py
-│   │   ├── edge.py
-│   │   ├── extractor.py
-│   │   ├── frequency.py
-│   │   ├── noise.py
-│   │   ├── texture.py
-│   │   └── wavelet.py
-│   │
-│   ├── preprocessing.py
-│   ├── models.py
-│   ├── predict.py
-│   ├── evaluate.py
-│   ├── diagnostics.py
-│   ├── experiments.py
-│   └── reporting.py
-│
-├── webapp/
-│   ├── server.py
-│   ├── static/
-│   └── templates/
-│
-├── tests/
-│
-└── docs/
-    └── PROJECT_GUIDE_BN.md
+---
 
+## Usage
+
+1. Open the web application.
+2. Upload an image.
+3. Run the analysis.
+4. Review the prediction and visual reports.
+5. Use the DIP Lab to experiment with filters and transformations.
+
+---
+
+## Evaluation
+
+Models are evaluated using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+- ROC Curve
+
+Robustness is tested under JPEG compression, resizing, blur, and noise.
+
+---
 
 ## Limitations
 
-- Detection performance may vary for unseen AI image generators.
-- Image compression, resizing, and editing can affect detection results.
-- Dataset bias and source differences may influence classification performance.
-- Different datasets represent different image domains and evaluation protocols.
-- Predictions are statistical estimates, not definitive proof of image authenticity.
+- The prediction is a statistical estimate, not proof that an image is real or AI-generated.
+- Performance may drop on images from generators that are not represented in the training data.
+- Compression, resizing, blur, and noise can affect the results.
 
 ---
 
-## Project Purpose
+## Future Work
 
-The primary goal of **SignalSight** is to explore how traditional Digital Image Processing techniques, combined with Machine Learning and Deep Learning, can contribute to AI-generated image analysis and detection.
-
-This project focuses on understanding image signals and evaluating their usefulness in distinguishing real images from AI-generated images.
+- Add images from newer generative models, including diffusion models.
+- Improve cross-dataset generalization.
+- Explore stronger deep learning architectures.
+- Add explainability visualizations for predictions.
 
 ---
 
-## Project Information
+## Author
 
-- **Developed by:** Suborna Akter
-- **Project Type:** Digital Image Processing & AI Research Project
-- **GitHub:** [Suborna Akter](https://github.com/subornakter)
-    
+**GitHub:** [subornakter](https://github.com/subornakter)
+
+---
+
+## Acknowledgements
+
+Thanks to the creators of the CIFAKE and GenImage datasets and to the open-source Python community.
